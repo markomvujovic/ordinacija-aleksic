@@ -188,62 +188,80 @@ faqItems.forEach((item) => {
   });
 });
 
-/* ---------- Galerija: uvećan prikaz (lightbox) ---------- */
-const lightbox = document.querySelector('.lightbox');
-if (lightbox) {
-  const shots = [...document.querySelectorAll('[data-lightbox] img')];
-  const lbImg = lightbox.querySelector('.lightbox__img');
-  const lbCaption = lightbox.querySelector('[data-lb-caption]');
-  const lbCount = lightbox.querySelector('[data-lb-count]');
+/* ---------- Uvećan prikaz: galerija i profili zaposlenih ---------- */
+// zajedničko: listanje u krug, strelice na tastaturi, prevlačenje, Esc, klik na zatamnjeni deo
+function setupViewer(dialog, triggers, render) {
+  if (!dialog || !triggers.length) return;
+  const count = dialog.querySelector('[data-lb-count]');
   let current = 0;
   let opener = null;
 
   function show(i) {
-    current = (i + shots.length) % shots.length;   // u krug: posle poslednje ide prva
-    const src = shots[current];
-    lbImg.classList.add('is-loading');
-    lbImg.onload = () => lbImg.classList.remove('is-loading');
-    lbImg.src = src.currentSrc || src.src;
-    lbImg.alt = src.alt;
-    lbCaption.textContent = src.alt;
-    lbCount.textContent = `${current + 1} / ${shots.length}`;
+    current = (i + triggers.length) % triggers.length;   // posle poslednjeg ide prvi
+    render(triggers[current]);
+    if (count) count.textContent = `${current + 1} / ${triggers.length}`;
   }
 
-  function open(i, btn) {
+  triggers.forEach((btn, i) => btn.addEventListener('click', () => {
     opener = btn;
     show(i);
     document.documentElement.classList.add('lb-open');
-    lightbox.showModal();
-    lightbox.querySelector('[data-lb-next]').focus();
-  }
+    dialog.showModal();
+    dialog.querySelector('[data-lb-next]').focus();
+  }));
+  dialog.querySelector('[data-lb-prev]').addEventListener('click', () => show(current - 1));
+  dialog.querySelector('[data-lb-next]').addEventListener('click', () => show(current + 1));
+  let leaving = false;   // link iz prikaza (npr. „Zakažite pregled“) vodi dalje - fokus ne vraćamo na sliku
+  dialog.querySelectorAll('[data-lb-close]').forEach((b) => b.addEventListener('click', () => {
+    leaving = b.tagName === 'A';
+    dialog.close();
+  }));
 
-  shots.forEach((img, i) => img.closest('[data-lightbox]').addEventListener('click', (e) => open(i, e.currentTarget)));
-  lightbox.querySelector('[data-lb-prev]').addEventListener('click', () => show(current - 1));
-  lightbox.querySelector('[data-lb-next]').addEventListener('click', () => show(current + 1));
-  lightbox.querySelector('[data-lb-close]').addEventListener('click', () => lightbox.close());
-
-  // klik na zatamnjeni deo (van slike i dugmadi) zatvara prikaz
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox || e.target.classList.contains('lightbox__figure')) lightbox.close();
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog || e.target.classList.contains('lightbox__figure')) dialog.close();
   });
-
-  lightbox.addEventListener('keydown', (e) => {
+  dialog.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
   });   // Esc zatvara <dialog> sam
 
-  // prevlačenje prstom na telefonu
   let touchX = null;
-  lightbox.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
-  lightbox.addEventListener('touchend', (e) => {
+  dialog.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  dialog.addEventListener('touchend', (e) => {
     if (touchX === null) return;
     const dx = e.changedTouches[0].clientX - touchX;
     if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
     touchX = null;
   });
 
-  lightbox.addEventListener('close', () => {
+  dialog.addEventListener('close', () => {
     document.documentElement.classList.remove('lb-open');
-    opener?.focus({ preventScroll: true });
+    if (!leaving) opener?.focus({ preventScroll: true });
+    leaving = false;
   });
 }
+
+function loadInto(target, src) {
+  target.classList.add('is-loading');
+  target.onload = () => target.classList.remove('is-loading');
+  target.src = src.currentSrc || src.src;
+  target.alt = src.alt;
+}
+
+// galerija
+const galleryBox = document.querySelector('.lightbox:not(.lightbox--profile)');
+setupViewer(galleryBox, [...document.querySelectorAll('[data-lightbox]')], (btn) => {
+  const img = btn.querySelector('img');
+  loadInto(galleryBox.querySelector('.lightbox__img'), img);
+  galleryBox.querySelector('[data-lb-caption]').textContent = img.alt;
+});
+
+// profili zaposlenih
+const profileBox = document.querySelector('.lightbox--profile');
+setupViewer(profileBox, [...document.querySelectorAll('[data-profile]')], (btn) => {
+  const member = btn.closest('.member');
+  loadInto(profileBox.querySelector('.profile__img'), btn.querySelector('img'));
+  profileBox.querySelector('.profile__name').textContent = member.querySelector('.member__name').textContent;
+  profileBox.querySelector('.profile__role').textContent = member.querySelector('.member__role').textContent;
+  profileBox.querySelector('.profile__bio').textContent = member.querySelector('.member__bio').textContent;
+});

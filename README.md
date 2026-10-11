@@ -48,7 +48,7 @@ Neki podaci su privremeni i treba ih potvrditi sa ordinacijom:
 - odgovori u sekciji „Najčešća pitanja“ (uput, plaćanje karticom, trajanje terapija),
 - spisak terapija u sekciji „Usluge“,
 - veličina grupe i trajanje časa pilatesa (do 6 polaznika, 55 min),
-- **tim** (sekcija „O ordinaciji“): imena, zvanja i fotografije - sada su „Ime Prezime“ i mesta za slike,
+- **tim** (sekcija „O ordinaciji“): imena i zvanja (sada „Ime Prezime“) i kratke biografije u `<p class="member__bio" hidden>` - sadašnji tekstovi su primeri,
 - **utisci pacijenata**: sadašnji tekstovi su primeri i moraju se zameniti stvarnim utiscima, uz saglasnost pacijenata,
 - **galerija**: 6 mesta za fotografije prostora.
 

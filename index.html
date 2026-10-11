@@ -242,24 +242,28 @@
 
       <ul class="team" aria-label="Naš tim">
         <li class="member reveal" data-reveal-group="tim">
-          <img class="member__photo" src="assets/tim-1-lekar.webp" width="1122" height="1402" alt="Lekarka specijalista u belom mantilu" loading="lazy">
+          <button type="button" class="member__btn" data-profile aria-label="Više o: dr Ime Prezime, Specijalista fizikalne medicine i rehabilitacije"><img class="member__photo" src="assets/tim-1-lekar.webp" width="1122" height="1402" alt="Lekarka specijalista u belom mantilu" loading="lazy"></button>
           <h3 class="member__name">dr Ime Prezime</h3>
           <p class="member__role">Specijalista fizikalne medicine i rehabilitacije</p>
+          <p class="member__bio" hidden>Specijalista fizikalne medicine i rehabilitacije sa više od dve decenije kliničkog iskustva. Vodi preglede i postavlja plan terapije za svakog pacijenta, a posebno se bavi bolom u kičmi i rehabilitacijom posle povreda. Veruje da dobro objašnjena dijagnoza čini pola oporavka.</p>
         </li>
         <li class="member reveal" data-reveal-group="tim">
-          <img class="member__photo" src="assets/tim-2-lekar.webp" width="1122" height="1402" alt="Lekar specijalista u radnoj uniformi" loading="lazy">
+          <button type="button" class="member__btn" data-profile aria-label="Više o: dr Ime Prezime, Specijalista fizikalne medicine i rehabilitacije"><img class="member__photo" src="assets/tim-2-lekar.webp" width="1122" height="1402" alt="Lekar specijalista u radnoj uniformi" loading="lazy"></button>
           <h3 class="member__name">dr Ime Prezime</h3>
           <p class="member__role">Specijalista fizikalne medicine i rehabilitacije</p>
+          <p class="member__bio" hidden>Specijalista fizikalne medicine i rehabilitacije usmeren na sportske povrede i oporavak posle operacija zglobova. Pre dolaska u ordinaciju radio je u bolničkoj rehabilitaciji. Pacijentima uvek daje jasan plan i realne rokove oporavka.</p>
         </li>
         <li class="member reveal" data-reveal-group="tim">
-          <img class="member__photo" src="assets/tim-3-fizioterapeut.webp" width="1122" height="1402" alt="Fizioterapeutkinja u sali za terapije" loading="lazy">
+          <button type="button" class="member__btn" data-profile aria-label="Više o: Ime Prezime, Viši fizioterapeut"><img class="member__photo" src="assets/tim-3-fizioterapeut.webp" width="1122" height="1402" alt="Fizioterapeutkinja u sali za terapije" loading="lazy"></button>
           <h3 class="member__name">Ime Prezime</h3>
           <p class="member__role">Viši fizioterapeut</p>
+          <p class="member__bio" hidden>Viši fizioterapeut sa dugogodišnjim iskustvom u elektroterapiji, kineziterapiji i manuelnoj terapiji. Vodi pacijente kroz seriju terapija i prati napredak iz termina u termin. Posebno radi sa decom na korekciji držanja.</p>
         </li>
         <li class="member reveal" data-reveal-group="tim">
-          <img class="member__photo" src="assets/tim-4-fizioterapeut.webp" width="1122" height="1402" alt="Fizioterapeutkinja pored stola za terapiju" loading="lazy">
+          <button type="button" class="member__btn" data-profile aria-label="Više o: Ime Prezime, Fizioterapeut, instruktor pilatesa"><img class="member__photo" src="assets/tim-4-fizioterapeut.webp" width="1122" height="1402" alt="Fizioterapeutkinja pored stola za terapiju" loading="lazy"></button>
           <h3 class="member__name">Ime Prezime</h3>
           <p class="member__role">Fizioterapeut, instruktor pilatesa</p>
+          <p class="member__bio" hidden>Fizioterapeut i sertifikovani instruktor pilatesa. Vodi grupne časove i individualne programe vežbi, sa fokusom na jačanje dubokih mišića i prevenciju bolova u leđima. Svaku vežbu prilagođava mogućnostima polaznika.</p>
         </li>
       </ul>
     </div>
@@ -506,6 +510,23 @@
     <a href="#top">Nazad na vrh ↑</a>
   </div>
 </footer>
+
+<!-- ============ PROFIL ZAPOSLENOG ============ -->
+<dialog class="lightbox lightbox--profile" aria-labelledby="profile-name">
+  <button type="button" class="lightbox__btn lightbox__close" data-lb-close aria-label="Zatvori (Esc)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  <button type="button" class="lightbox__btn lightbox__prev" data-lb-prev aria-label="Prethodni član tima"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <article class="profile">
+    <img class="profile__img" src="" alt="">
+    <div class="profile__body">
+      <p class="profile__count" data-lb-count></p>
+      <h3 class="profile__name" id="profile-name"></h3>
+      <p class="profile__role"></p>
+      <p class="profile__bio"></p>
+      <a class="link-arrow profile__cta" href="#kontakt" data-lb-close>Zakažite pregled</a>
+    </div>
+  </article>
+  <button type="button" class="lightbox__btn lightbox__next" data-lb-next aria-label="Sledeći član tima"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+</dialog>
 
 <!-- ============ LIGHTBOX GALERIJE ============ -->
 <dialog class="lightbox" aria-label="Galerija - uvećan prikaz">

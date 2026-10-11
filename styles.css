@@ -683,7 +683,15 @@ h3 { font-family: var(--serif); font-size: 1.6rem; line-height: 1.15; letter-spa
 }
 .member:nth-child(even) { margin-top: 56px; }   /* svaki drugi portret spušten - ritam umesto krute rešetke */
 .member__photo { aspect-ratio: 4 / 5; margin-bottom: 18px; }
-img.member__photo { width: 100%; height: auto; object-fit: cover; object-position: 50% 20%; border-radius: var(--radius); display: block; }
+img.member__photo { width: 100%; height: auto; object-fit: cover; object-position: 50% 20%; display: block; margin: 0; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.member__btn {
+  display: block; width: 100%; padding: 0; margin-bottom: 18px; border: 0; background: none;
+  border-radius: var(--radius); overflow: hidden; cursor: zoom-in; position: relative;
+}
+.member__btn::after { content: ""; position: absolute; inset: 0; background: rgba(15, 27, 42, 0); transition: background-color .4s ease; pointer-events: none; }
+.member__btn:hover img, .member__btn:focus-visible img { transform: scale(1.04); }
+.member__btn:hover::after, .member__btn:focus-visible::after { background: rgba(15, 27, 42, .12); }
+.member__btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .member__photo::after { top: 16px; bottom: auto; }
 .member__name { font-size: 1.35rem; margin-bottom: 4px; }
 .member__role { color: var(--ink-3); font-size: .9rem; line-height: 1.45; }
@@ -762,6 +770,29 @@ img.member__photo { width: 100%; height: auto; object-fit: cover; object-positio
 @keyframes lbFade { from { opacity: 0; } to { opacity: 1; } }
 html.lb-open { overflow: hidden; }
 
+/* profil zaposlenog: kartica - slika levo, tekst desno */
+.profile {
+  flex: 0 1 920px; min-width: 0; max-height: 100%;
+  display: grid; grid-template-columns: 1fr 1fr;
+  background: var(--white); color: var(--ink);
+  border-radius: 20px; overflow: hidden;
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,.6);
+}
+.profile__img { width: 100%; height: 100%; min-height: 0; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; transition: opacity .2s ease; }
+.profile__img.is-loading { opacity: 0; }
+.profile__body { padding: clamp(28px, 4vw, 52px); display: flex; flex-direction: column; justify-content: center; overflow-y: auto; }
+.profile__count { font-size: .8rem; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; margin-bottom: 18px; }
+.profile__name { font-size: clamp(1.7rem, 2.8vw, 2.3rem); margin-bottom: 6px; }
+.profile__role { color: var(--blue); font-weight: 600; font-size: .95rem; margin-bottom: 22px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.profile__bio { color: var(--ink-2); font-size: 1.02rem; line-height: 1.7; margin-bottom: 28px; }
+.profile__cta { align-self: flex-start; }
+
+@media (max-width: 760px) {
+  .profile { grid-template-columns: 1fr; overflow-y: auto; }
+  .profile__img { aspect-ratio: 4 / 3; height: auto; }
+  .profile__body { justify-content: flex-start; overflow: visible; }
+}
+
 @media (max-width: 640px) {
   .lightbox { padding: 64px 12px 88px; }
   .lightbox__prev, .lightbox__next { position: absolute; bottom: 20px; }
@@ -770,8 +801,8 @@ html.lb-open { overflow: hidden; }
   .lightbox__caption { flex-direction: column; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .shot img, .shot__btn::after { transition: none; }
-  .shot__btn:hover img, .shot__btn:focus-visible img { transform: none; }
+  .shot img, .shot__btn::after, img.member__photo, .member__btn::after { transition: none; }
+  .shot__btn:hover img, .shot__btn:focus-visible img, .member__btn:hover img, .member__btn:focus-visible img { transform: none; }
   .lightbox[open], .lightbox[open]::backdrop { animation: none; }
 }
 .shot--big { grid-column: span 2; grid-row: span 2; }
